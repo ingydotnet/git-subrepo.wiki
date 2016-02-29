@@ -13,12 +13,12 @@ $ git branch
 
 That branch can be pushed/pulled wherever you need.
 
-Instead of putting <subdir> into its own branch as shown above, you may put the <subdir> into a remote repo/branch:
+Instead of putting `<subdir>` into its own branch as shown above, you may put the `<subdir>` into a remote repo/branch:
 ```<bash>
 $ git subrepo init <subdir> [-r <remote>] [-b <branch>]
 $ git subrepo push <subdir>
 ```
 
-Do whichever makes the most sense for your <subdir>.
+Do whichever makes the most sense for your `<subdir>`.
 
 To push changes you've made back to that old project, you may either use `git push`, `git subrepo push`, `git subrepo pull` depending on the context.
