@@ -35,7 +35,13 @@ Pull - step 1 fetch
                  v
     fet: A - D - E
 
-Pull - step 2.1 branch
+> Description of branch. Take all parent commits from .gitrepo.parent..HEAD and attach them into the fetched data. For each commit check the content of the .gitrepo.commit, if that changes add the new value as parent. In the current state we have
+
+>    par: B -CAB
+
+>So we take B..HEAD in this case C, look at the .gitrepo.commit and sees a new value A instead of nothing, so we transform C into C' and attach it with A as parent.
+
+Pull - step 2.1 branch 
 
                  v
     fet: A - D - E
