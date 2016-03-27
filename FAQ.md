@@ -1,6 +1,6 @@
-# Create a subrepo from a folder in old/existing work, for use in other projects (i.e. split from git subtree)
+# Q: How do I create a subrepo from a folder in old/existing work, for use in other projects (i.e. split from git subtree)
 
-First cd into your local copy of that work.
+A: First cd into your local copy of that work.
 
 Now we create a subrepo of that work, then create a branch for that subrepo:
 ```<bash>
