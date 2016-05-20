@@ -25,6 +25,7 @@ $ git commit -m "Initial revision of our shared code"
 Then we clone our project repository.
 
 ```
+$ cd /tmp
 $ git clone /tmp/project_bare/ project
 Cloning into 'project'...
 done.
