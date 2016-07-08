@@ -22,3 +22,9 @@ $ git subrepo push <subdir>
 Do whichever makes the most sense for your `<subdir>`.
 
 To push changes you've made back to that old project, you may either use `git push`, `git subrepo push`, `git subrepo pull` depending on the context.
+
+# Q: How do I change tracking branch?
+
+A: If you want to switch tracking branch on one of your subrepos, say go to another tag use:
+`git subrepo clone --force -b <new_branch> <subrepo>`
+This will re clone your subrepo and make it track another branch. Note that if you do this changes that you haven't pushed to the subrepo will only be left in the main repo.
