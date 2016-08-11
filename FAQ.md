@@ -56,10 +56,10 @@ This will re clone your subrepo and make it track another branch. Note that if y
 
  Optional performance increases are in the works [#142](https://github.com/ingydotnet/git-subrepo/issues/142). e.g. option to --squash history into single commit may speed up `git subrepo init` from the 10.5 minutes to ~3  minutes as robe070 found above in [#145](https://github.com/ingydotnet/git-subrepo/issues/145). However squashing the history will loose the commit messages, and may not be what you want.
 
-2. Thanks to grimmySwe the complexity of pushing/pulling is now excellent as per [#138](https://github.com/ingydotnet/git-subrepo/issues/138) (pushed Feb 9th). This follows a tree-hash common-ancestor algorithm (which may change with #142):
+2. Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent ([#138](https://github.com/ingydotnet/git-subrepo/issues/138) pushed Feb 9th). This follows a tree-hash common-ancestor algorithm (which may change with #142):
  > * Algorithm to find common tree ancestor (done in merge-base):
  > * (S=Subrepo, C=Clone of subrepo)
  > * Best case S+C (We always go through all commits at least once to detect duplicates)
  > * Worst case of 2S+C
- > * As C and S grows the time spent finding merge base will increase rapidly. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
+ > * As C and S grows the time spent finding merge base will increase. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
  > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
