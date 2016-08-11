@@ -45,21 +45,21 @@ To migrate changes you've made back to that old project, you may either use `git
 This will re clone your subrepo and make it track another branch. Note that if you do this changes that you haven't pushed to the subrepo will only be left in the main repo.
 
 # Q: I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
-**A:** There are two facets to consider, `git subrepo init` and pushing/pulling the subrepo (which requires a search for a common ancestor).
+**A:** There are two facets to consider: 1) the setup with `git subrepo init`, and 2) pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
 
-`git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
->32,000 commit repo with almost 400,000 files.
->The Demo subdir is only referenced in 112 of those commits. [#144](https://github.com/ingydotnet/git-subrepo/issues/144#issuecomment-184467569)
+1. `git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
+ >32,000 commit repo with almost 400,000 files.
+ >The Demo subdir is only referenced in 112 of those commits. [#144](https://github.com/ingydotnet/git-subrepo/issues/144#issuecomment-184467569)
 
-Subtree's split ran much slower than `git subrepo init` (quote fixed to reflect a performance increase):
-> rather than 10.5 minutes with subrepo and 6 hours with subtree. [#145](https://github.com/ingydotnet/git-subrepo/issues/145#issuecomment-183458709)
+ Subtree's split ran much slower than `git subrepo init` (quote fixed to reflect a performance increase):
+ > rather than 10.5 minutes with subrepo and 6 hours with subtree. [#145](https://github.com/ingydotnet/git-subrepo/issues/145#issuecomment-183458709)
 
-Optional performance increases are in the works [#142](https://github.com/ingydotnet/git-subrepo/issues/142). e.g. option to --squash history into single commit may speed up `git subrepo init` from the 10.5 minutes to ~3 minutes as robe070 found above in [#145](https://github.com/ingydotnet/git-subrepo/issues/145). However squashing the history will loose the commit messages, and may not be what you want.
+ Optional performance increases are in the works [#142](https://github.com/ingydotnet/git-subrepo/issues/142). e.g. option to --squash history into single commit may speed up `git subrepo init` from the 10.5 minutes to ~3  minutes as robe070 found above in [#145](https://github.com/ingydotnet/git-subrepo/issues/145). However squashing the history will loose the commit messages, and may not be what you want.
 
-The complexity of pushing/pulling as per [#138](https://github.com/ingydotnet/git-subrepo/issues/138) (pushed Feb 9th) is:
-> * Algorithm to find common tree ancestor (done in merge-base):
-> * (S=Subrepo, C=Clone of subrepo)
-> * Best case S+C (We always go through all commits at least once to detect duplicates)
-> * Worst case of 2S+C
-> * As C and S grows the time spent finding merge base will increase rapidly. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
-> * But... worst case is having a common clone commit and then have a small change in you C that you never push.
+2. Thanks to grimmySwe the complexity of pushing/pulling is now excellent as per [#138](https://github.com/ingydotnet/git-subrepo/issues/138) (pushed Feb 9th). This follows a tree-hash common-ancestor algorithm (which may change with #142):
+ > * Algorithm to find common tree ancestor (done in merge-base):
+ > * (S=Subrepo, C=Clone of subrepo)
+ > * Best case S+C (We always go through all commits at least once to detect duplicates)
+ > * Worst case of 2S+C
+ > * As C and S grows the time spent finding merge base will increase rapidly. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
+ > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
