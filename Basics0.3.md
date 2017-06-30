@@ -213,4 +213,4 @@ When you pull changes from a subrepo, changes will be squashed together into a s
 When you push changes to a subrepo, relevant changes will transfer and appear in the subrepo (2.1, 2.2)
 Commits that doesn't change things in a subrepo will be ignored (1.3)
 
-If you want to know more how it actually works please read the [Advanced] section.
+If you want to know more how it actually works please read the [Advanced](Advanced0.3) section.
