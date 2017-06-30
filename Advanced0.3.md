@@ -1,4 +1,4 @@
-On this page we will try to explain a little more in detail how git-subrepo works. The examples here are based on what we created in the [Basics](Basics) page.
+On this page we will try to explain a little more in detail how git-subrepo works. The examples here are based on what we created in the [Basics](Basics0.3) page.
 
 ## Note
 The descriptions below does not include all implementation details. If you want the full monty, you need to open the source code. This is just to describe the concepts and give you a good understanding of the main parts of git-subrepo.
