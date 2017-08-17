@@ -112,14 +112,6 @@ $ git log --oneline
 Why? Because the subrepo will not update unless we specifically tell it to. Lets say that we add another file in the subrepo.
 
 ```
-
-Why? Because the subrepo will not update unless we specifically tell it to. Lets say that we add another file in the subrepo.
-
-```
-
-Why? Because the subrepo will not update unless we specifically tell it to. Lets say that we add another file in the subrepo.
-
-```
 $ touch idle
 $ git add .
 $ git commit -m "Add idle"
