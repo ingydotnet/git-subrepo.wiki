@@ -183,7 +183,7 @@ Only in /tmp/project/shared/: .gitrepo
 
 It tells us that .git is only available in the shared, it will not be present in the project. The .gitrepo file is only present in the /tmp/project/shared/, as it stores data specific for the project usage of shared. 
 
-If we use log and compare project and shared
+If we use log and compare shared and project
 
 ```
 $ cd /tmp/shared
@@ -196,6 +196,8 @@ $ git log --oneline --graph
 * | 8ab2ea9 Add delta, edit shared/foo    # Subrepo version of d8b0e12
 |/  
 * 1c1c881 Initial revision of our shared code 
+```
+```
 $ cd /tmp/project
 $ git log --oneline --graph
 * 15b09d7 (HEAD -> master) git subrepo push shared  # Update .gitrepo file
