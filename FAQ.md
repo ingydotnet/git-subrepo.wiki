@@ -46,6 +46,23 @@ To migrate changes you've made back to that old project, you may either use `git
 
 This will re clone your subrepo and make it track another branch. Note that if you do this changes that you haven't pushed to the subrepo will only be left in the main repo.
 
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, subtree, and submodule?
+
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): With subtree/submodule you may find the procedure to update and manage the common code to be more [difficult](https://stackoverflow.com/a/33579069/1185900) ([details](https://www.atlassian.com/blog/git/alternatives-to-git-submodule-git-subtree))
+ and [history cluttering (old critique of git-subrepo from 2014 no longer relevant)](http://www.mos6581.org/git_subtree_alternative). With git-subrepo you can make changes within a project to the common code, commit them, and push them upstream with one `git subrepo push` command.
+
+[git-stree has been deprecated](https://github.com/deliciousinsights/git-stree) in favor of git-subrepo [#116](https://github.com/ingydotnet/git-subrepo/issues/116).
+
+There are still unsolved problems in git-subrepo, it is essentially still in beta unready for mainstream release. However you may find it satisfies your needs.
+
+| | git-subrepo | subtree | submodule |
+| :--- |:---| :---| :--- |
+| initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
+| | | | `git filter branch` |
+| | | | [many more commands](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
+| | | |
+| put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
+
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
 ![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): There are two facets to consider: 1) the setup with `git subrepo init`, and 2) routine pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
 
@@ -73,23 +90,6 @@ Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent (
 Performance at 10^5 commits using git-subrepo v0.3.1 currently appears to be around [4 minutes](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-191504466), but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
 
 In git-subrepo v0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
-
-# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, subtree, and submodule?
-
-![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): With subtree/submodule you may find the procedure to update and manage the common code to be more [difficult](https://stackoverflow.com/a/33579069/1185900) ([details](https://www.atlassian.com/blog/git/alternatives-to-git-submodule-git-subtree))
- and [history cluttering (old critique of git-subrepo from 2014 no longer relevant)](http://www.mos6581.org/git_subtree_alternative). With git-subrepo you can make changes within a project to the common code, commit them, and push them upstream with one `git subrepo push` command.
-
-[git-stree has been deprecated](https://github.com/deliciousinsights/git-stree) in favor of git-subrepo [#116](https://github.com/ingydotnet/git-subrepo/issues/116).
-
-There are still unsolved problems in git-subrepo, it is essentially still in beta unready for mainstream release. However you may find it satisfies your needs.
-
-| | git-subrepo | subtree | submodule |
-| :--- |:---| :---| :--- |
-| initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
-| | | | `git filter branch` |
-| | | | [many more commands](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
-| | | |
-| put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
 
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): What is currently going on in git-subrepo development? Status?
 ![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): In master (v0.3.0-0.3.1) a new tree hash based implementation was used. It had been found to have [several drawbacks](https://github.com/ingydotnet/git-subrepo/labels/Solved%20by%20142%2F216). Try branch issue/216 if you encounter issues with master (v0.3.0-0.3.1). git-subrepo [is moving back to having values stored in .gitrepo](https://github.com/ingydotnet/git-subrepo/issues/269#issuecomment-298888343) as was done in [0.2.3](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-182387365). More [details](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-196026648).
