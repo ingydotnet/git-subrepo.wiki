@@ -70,9 +70,9 @@ Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent (
  > * As C and S grows the time spent finding merge base will increase. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
  > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
 
-Performance at 10^5 commits using git-subrepo:master currently appears to be around [4 minutes](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-191504466), but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
+Performance at 10^5 commits using git-subrepo v0.3.1 currently appears to be around [4 minutes](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-191504466), but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
 
-In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
+In git-subrepo v0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
 
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, subtree, and submodule [#43](https://github.com/ingydotnet/git-subrepo/issues/43)?
 
