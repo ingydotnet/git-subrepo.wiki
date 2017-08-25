@@ -1,6 +1,6 @@
 # Q: How do I create a subrepo from a folder in old/existing work? (i.e. split from git subtree)
 
-**A:** First cd into your local copy of that work. You have two options, either:
+**A:** First cd into your local copy of that work. You have two options depending on where you want to keep the new subrepo, either:
 
 1. **You may put the `<subdir>` into its own separate (remote) repository (with optional unique branch name):**
  ```<bash>
@@ -15,7 +15,7 @@
  $ git subrepo clone <remote> [<subdir>] [-b <branch>]    # Use <remote>, <branch> as above- where you had put the shared code. <subdir> is where you want the subrepo in this new project.
  ```
 
-2. **Alternatively we can keep the `<subdir>` in its own branch in the original repository:**
+2. **Or we can keep the `<subdir>` in its own branch in the original repository:**
  ```<bash>
  $ cd <old-project>
  $ git subrepo init <subdir>
