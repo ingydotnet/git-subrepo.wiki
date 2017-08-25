@@ -68,7 +68,9 @@ Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent (
  > * As C and S grows the time spent finding merge base will increase. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
  > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
 
-Performance at 10^5 commits using git-subrepo:master currently appears to be around 4 minutes, but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
+Performance at 10^5 commits using git-subrepo:master currently appears to be around [4 minutes](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-191504466), but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
+
+In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
 
 # Q: Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43):
 | | git-subrepo | subtree | submodule |
@@ -78,3 +80,8 @@ Performance at 10^5 commits using git-subrepo:master currently appears to be aro
 | | | | `many more commands` [ref](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
 | | | |
 | put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
+
+# Q: What is currently going on in git-subrepo development? Status?
+A: In master (0.3.0-0.3.1) a new tree hash based implementation was used. It had been found to have [several drawbacks and failures](https://github.com/ingydotnet/git-subrepo/labels/Solved%20by%20142%2F216). Try branch issue/216 if you encounter issues with master. [git-subrepo is moving back to having values stored in .gitrepo](https://github.com/ingydotnet/git-subrepo/issues/269#issuecomment-298888343) as was done in [0.2.3](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-182387365). [More details](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-196026648).
+
+These changes [will be in the 0.4.0 master release](https://github.com/ingydotnet/git-subrepo/issues/216) after review [#280](https://github.com/ingydotnet/git-subrepo/issues/280).
