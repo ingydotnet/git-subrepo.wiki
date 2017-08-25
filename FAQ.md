@@ -84,7 +84,7 @@ In git-subrepo v0.3.0-0.3.1 consider squashing the history in order to have opti
 | | | |
 | put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
 
-With subtree/submodule you may find the procedure to update and manage the common code to be quite difficult and limiting.
+With subtree/submodule you may find the procedure to update and manage the common code to be quite difficult and limiting. With git-subrepo you can make changes within a project to the common code, commit them, and push them upstream with one `git subrepo push` command; with git subtree you may find things more [difficult](https://www.atlassian.com/blog/git/alternatives-to-git-submodule-git-subtree).
 
 [git-stree has been deprecated](https://github.com/deliciousinsights/git-stree) in favor of git-subrepo [#116](https://github.com/ingydotnet/git-subrepo/issues/116).
 
