@@ -78,9 +78,13 @@ In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to ha
 | --- |:---| ---| -- |
 | initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
 | | | | `git filter branch` |
-| | | | `many more commands` [ref](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
+| | | | [many more commands](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
 | | | |
 | put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
+
+With subtree/submodule you may find the procedure to update and manage the common code to be quite difficult and limiting.
+
+[git-stree has been deprecated](https://github.com/deliciousinsights/git-stree) in favor of git-subrepo [#116](https://github.com/ingydotnet/git-subrepo/issues/116).
 
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): What is currently going on in git-subrepo development? Status?
 ![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): In master (0.3.0-0.3.1) a new tree hash based implementation was used. It had been found to have [several drawbacks](https://github.com/ingydotnet/git-subrepo/labels/Solved%20by%20142%2F216). Try branch issue/216 if you encounter issues with master. [git-subrepo is moving back to having values stored in .gitrepo](https://github.com/ingydotnet/git-subrepo/issues/269#issuecomment-298888343) as was done in [0.2.3](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-182387365). [More details](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-196026648).
