@@ -1,6 +1,6 @@
-# Q: How do I create a subrepo from a folder in old/existing work? (i.e. split from git subtree)
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): How do I create a subrepo from a folder in old/existing work? (i.e. split from git subtree)
 
-**A:** First cd into your local copy of that work. You have two options depending on where you want to keep the new subrepo, either:
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): First cd into your local copy of that work. You have two options depending on where you want to keep the new subrepo, either:
 
 ### 1. You may put the `<subdir>` into its own separate (remote) repository (with optional unique branch name):
  ```<bash>
@@ -36,16 +36,16 @@ Do whichever makes the most sense for your shared code as it pertains to your us
 
 To migrate changes you've made back to that old project, you may either use `git push`, `git subrepo push`, or `git subrepo pull` depending on the context.
 
-# Q: How do I change the subrepo's tracking branch?
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): How do I change the subrepo's tracking branch?
 
-**A:** If you want to switch tracking branch on one of your subrepos, say go to another tag use:
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): If you want to switch tracking branch on one of your subrepos, say go to another tag use:
 
 `git subrepo clone --force -b <new_remote_branch> <remote>`
 
 This will re clone your subrepo and make it track another branch. Note that if you do this changes that you haven't pushed to the subrepo will only be left in the main repo.
 
-# Q: I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
-**A:** There are two facets to consider: 1) the setup with `git subrepo init`, and 2) pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): There are two facets to consider: 1) the setup with `git subrepo init`, and 2) pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
 
 ### Initialization performance with `git subrepo init`
 `git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
@@ -72,7 +72,8 @@ Performance at 10^5 commits using git-subrepo:master currently appears to be aro
 
 In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
 
-# Q: Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43):
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43)?
+
 | | git-subrepo | subtree | submodule |
 | --- |:---| ---| -- |
 | initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
@@ -81,7 +82,7 @@ In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to ha
 | | | |
 | put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
 
-# Q: What is currently going on in git-subrepo development? Status?
-A: In master (0.3.0-0.3.1) a new tree hash based implementation was used. It had been found to have [several drawbacks](https://github.com/ingydotnet/git-subrepo/labels/Solved%20by%20142%2F216). Try branch issue/216 if you encounter issues with master. [git-subrepo is moving back to having values stored in .gitrepo](https://github.com/ingydotnet/git-subrepo/issues/269#issuecomment-298888343) as was done in [0.2.3](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-182387365). [More details](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-196026648).
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): What is currently going on in git-subrepo development? Status?
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): In master (0.3.0-0.3.1) a new tree hash based implementation was used. It had been found to have [several drawbacks](https://github.com/ingydotnet/git-subrepo/labels/Solved%20by%20142%2F216). Try branch issue/216 if you encounter issues with master. [git-subrepo is moving back to having values stored in .gitrepo](https://github.com/ingydotnet/git-subrepo/issues/269#issuecomment-298888343) as was done in [0.2.3](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-182387365). [More details](https://github.com/ingydotnet/git-subrepo/issues/142#issuecomment-196026648).
 
 These changes [will be in the 0.4.0 master release](https://github.com/ingydotnet/git-subrepo/issues/216) after review [#280](https://github.com/ingydotnet/git-subrepo/issues/280).
