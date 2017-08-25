@@ -1,6 +1,8 @@
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): How do I create a subrepo from a folder in old/existing work? (i.e. split from git subtree)
 
-![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): You have two options depending on where you want to keep the new subrepo. It must be maintained in a separate repo or branch from the old project. Either:
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): This answer assumes your old work is in a git repository, and you want to keep the commit history of the commits relevant to `<subdir>`.
+
+You have two options depending on where you want to keep the new subrepo. It must be maintained in a separate repo or branch from the old project. Either:
 
 ### 1. You may put the `<subdir>` into its own separate _repository_ (`<remote>`), with optional unique branch name (`<branch>`):
  ```<bash>
