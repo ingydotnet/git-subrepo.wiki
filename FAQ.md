@@ -45,7 +45,7 @@ To migrate changes you've made back to that old project, you may either use `git
 This will re clone your subrepo and make it track another branch. Note that if you do this changes that you haven't pushed to the subrepo will only be left in the main repo.
 
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
-![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): There are two facets to consider: 1) the setup with `git subrepo init`, and 2) pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
+![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): There are two facets to consider: 1) the setup with `git subrepo init`, and 2) routine pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
 
 ### Initialization performance with `git subrepo init`
 `git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
@@ -75,7 +75,7 @@ In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to ha
 # ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43)?
 
 | | git-subrepo | subtree | submodule |
-| --- |:---| ---| -- |
+| :--- |:---| :---| :--- |
 | initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
 | | | | `git filter branch` |
 | | | | [many more commands](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
