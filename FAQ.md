@@ -74,7 +74,7 @@ Performance at 10^5 commits using git-subrepo:master currently appears to be aro
 
 In git-subrepo version 0.3.0-0.3.1 consider squashing the history in order to have optimal push/pull performance. In 0.4.0 squashing the history won't help much other than initialization time.
 
-# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43)?
+# ![Q](https://upload.wikimedia.org/wikipedia/commons/1/14/Capitalis_quadrata_Q.SVG): Difference between git-subrepo, subtree, and submodule [#43](https://github.com/ingydotnet/git-subrepo/issues/43)?
 
 | | git-subrepo | subtree | submodule |
 | :--- |:---| :---| :--- |
