@@ -2,7 +2,7 @@
 
 ![A](https://upload.wikimedia.org/wikipedia/commons/5/52/Acap.svg): You have two options depending on where you want to keep the new subrepo. It must be maintained in a separate repo or branch from the old project. Either:
 
-### 1. You may put the `<subdir>` into its own separate repository (<remote> below), with optional unique branch name:
+### 1. You may put the `<subdir>` into its own separate _repository_ (`<remote>`), with optional unique branch name (`<branch>`):
  ```<bash>
  $ cd <old-project>
  $ git subrepo init <subdir> -r <remote> [-b <branch>]
@@ -15,7 +15,7 @@
  $ git subrepo clone <remote> [<subdir>] [-b <branch>]    # Use <remote>, <branch> as above- where you had put the shared code. <subdir> is where you want the subrepo in this new project.
  ```
 
-### 2. Or we can keep the `<subdir>` in its own branch in the original repository:
+### 2. Or we can keep the `<subdir>` in its own _branch_ in the original repository:
  ```<bash>
  $ cd <old-project>
  $ git subrepo init <subdir>
