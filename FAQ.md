@@ -2,7 +2,7 @@
 
 **A:** First cd into your local copy of that work. You have two options depending on where you want to keep the new subrepo, either:
 
-1. **You may put the `<subdir>` into its own separate (remote) repository (with optional unique branch name):**
+### 1. You may put the `<subdir>` into its own separate (remote) repository (with optional unique branch name):
  ```<bash>
  $ cd <old-project>
  $ git subrepo init <subdir> -r <remote> [-b <branch>]
@@ -15,7 +15,7 @@
  $ git subrepo clone <remote> [<subdir>] [-b <branch>]    # Use <remote>, <branch> as above- where you had put the shared code. <subdir> is where you want the subrepo in this new project.
  ```
 
-2. **Or we can keep the `<subdir>` in its own branch in the original repository:**
+### 2. Or we can keep the `<subdir>` in its own branch in the original repository:
  ```<bash>
  $ cd <old-project>
  $ git subrepo init <subdir>
@@ -31,8 +31,8 @@
  $ cd <new-project>
  $ git subrepo clone <old-project> [<subdir>] [-b 'subrepo/<subdir>']    # Use the correct branch name shown above.
  ```
-
-Do whichever makes the most sense for your shared code as it pertains to your use case.
+### Synopsis
+Do whichever makes the most sense for your shared code as it pertains to your use case. For one project it may make sense to keep the subrepo in the original repository, but for another it may make more sense to put it into a separate repository (e.g. for GitHub issues tracking, etc).
 
 To migrate changes you've made back to that old project, you may either use `git push`, `git subrepo push`, or `git subrepo pull` depending on the context.
 
@@ -47,7 +47,8 @@ This will re clone your subrepo and make it track another branch. Note that if y
 # Q: I have a repository with commits on the order of 10^5 to 10^6 and I am concerned about performance. What is the performance/complexity of subrepo?
 **A:** There are two facets to consider: 1) the setup with `git subrepo init`, and 2) pushing/pulling the subrepo (which requires a search for a common ancestor). For smaller repositories you will encounter hardly any delay.
 
-1. `git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
+### Initialization performance with `git subrepo init`
+`git subrepo init` with 34000 commits took 10.5 minutes (taken Feb 15th):
  >32,000 commit repo with almost 400,000 files.
  >The Demo subdir is only referenced in 112 of those commits. [#144](https://github.com/ingydotnet/git-subrepo/issues/144#issuecomment-184467569)
 
@@ -56,10 +57,15 @@ This will re clone your subrepo and make it track another branch. Note that if y
 
  Optional performance increases are in the works [#142](https://github.com/ingydotnet/git-subrepo/issues/142). e.g. option to --squash history into single commit may speed up `git subrepo init` from the 10.5 minutes to ~3  minutes as robe070 found above in [#145](https://github.com/ingydotnet/git-subrepo/issues/145). However squashing the history will loose the commit messages, and may not be what you want.
 
-2. Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent ([#138](https://github.com/ingydotnet/git-subrepo/issues/138) pushed Feb 9th). This follows a tree-hash common-ancestor algorithm (which may change with #142):
+Initialization only has to be done once.
+
+### Performance/complexity when pushing/pulling the subrepo
+Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent ([#138](https://github.com/ingydotnet/git-subrepo/issues/138) pushed Feb 9th). This follows a tree-hash common-ancestor algorithm (which may change with #142):
  > * Algorithm to find common tree ancestor (done in merge-base):
  > * (S=Subrepo, C=Clone of subrepo)
  > * Best case S+C (We always go through all commits at least once to detect duplicates)
  > * Worst case of 2S+C
  > * As C and S grows the time spent finding merge base will increase. The average case should often be like the best case because if you pull/push regularly you will find matches sooner. A reverse search is made (from most recent commit to oldest).
  > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
+
+Performance at 10^5 commits using git-subrepo:master currently appears to be around 4 minutes, but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
