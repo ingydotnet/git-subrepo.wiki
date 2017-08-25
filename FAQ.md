@@ -69,3 +69,12 @@ Thanks to grimmySwe the complexity of subrepo pushing/pulling is now excellent (
  > * But... worst case is having a common clone commit and then have a small change in you C that you never push.
 
 Performance at 10^5 commits using git-subrepo:master currently appears to be around 4 minutes, but is much faster using a different git-subrepo branch [#265](https://github.com/ingydotnet/git-subrepo/issues/265).
+
+# Q: Difference between git-subrepo, submodule, and subtree [#43](https://github.com/ingydotnet/git-subrepo/issues/43):
+| | git-subrepo | subtree | submodule |
+| --- |:---| ---| -- |
+| initialize from existing repo/subdir | `git subrepo init` | `git subtree split` | `git clone` |
+| | | | `git filter branch` |
+| | | | `many more commands` [ref](https://stackoverflow.com/questions/17413493/create-a-submodule-repository-from-a-folder-and-keep-its-git-commit-history) |
+| | | |
+| put separated common code into new project | `git subrepo clone` | `git subtree add` | `git submodule add` |
