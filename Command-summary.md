@@ -38,5 +38,5 @@ subdir | Target sub directory
 [--force] | Ignore HEAD and parent restrictions
 END | subrepo synced with upstream
 ERROR | worktree already exists | subrepo clean
-ERROR | Current subrepo HEAD is not part of upstream |
-ERROR | Current parent is not part of branch (rebase) |
+ERROR | Current subrepo HEAD is not part of upstream | --force
+ERROR | Current parent is not part of branch (rebase) | --force
