@@ -33,12 +33,11 @@ START | clean subrepo
 subdir | Target sub directory
 [--all] | Target all subrepos
 [--branch] | Use this branch instead of subrepo.branch
-[--force] | Ignore HEAD restrictions
+[--force] | Ignore previous upstream HEAD
 [--remote] | Use this remote instead of subrepo.remote
 [--squash] | Ignore the subrepo.parent, squash commits in local branch
 [--update] | Update .gitrepo subrepo.remote and subrepo.branch from --remote and --branch
-
 END | subrepo synced with upstream
-ERROR | worktree already exists | subrepo clean
+ERROR | worktree already exists | subrepo clean ??? --clean
 ERROR | Current subrepo HEAD is not part of upstream | --force
 ERROR | Current parent is not part of branch (rebase) | --squash
