@@ -39,4 +39,4 @@ subdir | Target sub directory
 END | subrepo synced with upstream
 ERROR | worktree already exists | subrepo clean
 ERROR | Current subrepo HEAD is not part of upstream | --force
-ERROR | Current parent is not part of branch (rebase) | --force
+ERROR | Current parent is not part of branch (rebase) | --squash
