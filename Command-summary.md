@@ -38,6 +38,6 @@ subdir | Target sub directory
 [--squash] | Ignore the subrepo.parent, squash commits in local branch
 [--update] | Update .gitrepo subrepo.remote and subrepo.branch from --remote and --branch
 END | subrepo synced with upstream
-ERROR | worktree already exists | subrepo clean ??? --clean
+ERROR | worktree already exists | --clean
 ERROR | Current subrepo HEAD is not part of upstream | --force
 ERROR | Current parent is not part of branch (rebase) | --squash
