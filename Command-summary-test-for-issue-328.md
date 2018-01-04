@@ -1,12 +1,15 @@
 ### clone
 Clone repo as a subrepo in a sub directory in your repository
 
-option | description | action
-------------- | --- | ---
+option | description
+--- | ---
 repository | Repository to clone
 [subdir] | sub directory name, default to directory part of the repository
 [--branch] | Upstream branch, default to HEAD branch
 [--force] | Overwrite existing sub directory
+
+condition | Description | Action
+--- | --- | ---
 START | Nothing
 END | subrepo inside sub directory
 ERROR | No default HEAD branch | Use --branch or move HEAD to a valid branch in the target repository
