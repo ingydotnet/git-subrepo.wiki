@@ -33,6 +33,7 @@ START | clean subrepo
 subdir | Target sub directory
 [--all] | Target all subrepos
 [--branch] | Use this branch instead of subrepo.branch
+[--clean] | Clean up previous branches worktree
 [--force] | Ignore previous upstream HEAD
 [--remote] | Use this remote instead of subrepo.remote
 [--squash] | Ignore the subrepo.parent, squash commits in local branch
