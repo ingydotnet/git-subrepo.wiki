@@ -5,7 +5,7 @@ option | description | action
 --- | --- | ---
 repository | Repository to clone
 [subdir] | sub directory name, default to directory part of the repository
-[--branch] | Upstream branch, default to HEAD branch
+<nobr>[--branch]</nobr> | Upstream branch, default to HEAD branch
 [--force] | Overwrite existing sub directory
 START | Nothing
 END | subrepo inside sub directory
@@ -18,7 +18,7 @@ option | description | action
 --- | --- | ---
 START | Nothing
 subdir | target sub directory
-[--remote] | Set .gitrepo subrepo.remote
+<nobr>[--remote]</nobr> | Set .gitrepo subrepo.remote
 [--branch] | Set .gitrepo subrepo.branch
 END | subrepo inside sub directory
 ERROR | No sub directory exist | Create and add a subdirectory
