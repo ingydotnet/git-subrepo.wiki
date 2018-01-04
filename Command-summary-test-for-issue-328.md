@@ -2,10 +2,10 @@
 Clone repo as a subrepo in a sub directory in your repository
 
 option | description | action
---- | --- | ---
+------------- | --- | ---
 repository | Repository to clone
 [subdir] | sub directory name, default to directory part of the repository
-<nobr>[--branch]</nobr> | Upstream branch, default to HEAD branch
+[--branch] | Upstream branch, default to HEAD branch
 [--force] | Overwrite existing sub directory
 START | Nothing
 END | subrepo inside sub directory
