@@ -7,6 +7,7 @@ To dig deeper into git-subrepo, you can check out [Advanced](Advanced0.3). Note 
 The only thing that connects the subrepo with the parent is the .gitrepo file in the subrepo. 
 * If you want to **delete** the entire directory, just remove it in the parent repo.
 * If you just want to **disconnect** it, remove the .gitrepo file.
+
 In either case you'll want to remove the related git remote.
 
 ## Version 0.3.X
