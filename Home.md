@@ -12,3 +12,4 @@ In either case you'll want to remove the related git remote.
 
 ## Version 0.3.X
 In 0.3.0 we tested out an approach using tree hashes. This turned out to have a lot of flaws but if you want to read the wiki pages for that, they can be found here: [Basics 0.3.x](Basics0.3), [Advanced 0.3.x](Advanced0.3)
+Delete
